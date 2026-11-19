@@ -17,6 +17,8 @@
 
 ## 接口 → 接力页映射
 
+`skills/weather-skill/` 提供三个独立的卡片演示接口：`getCurrentWeather`（逐小时天气）、`getDailyWeatherForecast`（逐日天气）和 `getPrecipitationForecast`（逐时/逐日降水趋势）。所有结果均为固定模拟数据，指定城市只改变地区标注；不调用天气服务或定位，也不提供可点击的天气详情页。对话中必须说明数据是模拟的，不可当作真实预报。
+
 | 接口 | handoff.query | 接力页 | 说明 |
 |------|---------------|--------|------|
 | searchDrinks | `keyword=拿铁`（可留空=全部） | `home` | 搜索/浏览全部（首页） |
@@ -47,6 +49,7 @@
 │   ├── mcp.json                     # 原子接口声明（含 _meta.ui.pagePath）
 │   ├── apis/                        # 原子接口实现（返回 handoff）
 │   └── components/                  # 原子组件（小微不渲染，保留兼容）
+├── skills/weather-skill/            # 三个模拟天气接口及其 MCP 声明
 ├── packageDetail/pages/             # 接力页（独立分包）
 │   ├── sku-picker                   # 详情/选规格接力页（消费 drinkId + payload）
 │   └── checkout                     # 订单结算接力页（消费 orderId + payload，地址+支付）

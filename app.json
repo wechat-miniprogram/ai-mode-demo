@@ -34,6 +34,11 @@
         "name": "drink",
         "description": "WeStoreCafe 点单场景：查询推荐饮品、选择规格、填写收货地址、下单支付",
         "path": "skills/drink-skill"
+      },
+      {
+        "name": "weather",
+        "description": "天气卡片演示：逐小时天气、逐日天气与降水趋势（固定模拟数据，非真实天气）",
+        "path": "skills/weather-skill"
       }
     ],
     "pageMetadata": "page-meta.json"

@@ -1,0 +1,262 @@
+{
+  "apis": [
+    {
+      "name": "getCurrentWeather",
+      "description": "【演示模拟数据，非真实天气】查询当前天气概况及逐小时预报，适合逐小时天气卡；返回当前温度、天气现象和 hourlyForecasts。不是未来多日预报或纯降水趋势。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "可选城市名，仅用于标注模拟结果；省略时显示「演示城市」，不读取定位"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "temperatureC": {
+            "type": "number",
+            "description": "当前摄氏温度。",
+            "minimum": -100,
+            "maximum": 70
+          },
+          "minTemperatureC": {
+            "type": "number",
+            "description": "当日最低摄氏温度。",
+            "minimum": -100,
+            "maximum": 70
+          },
+          "maxTemperatureC": {
+            "type": "number",
+            "description": "当日最高摄氏温度。",
+            "minimum": -100,
+            "maximum": 70
+          },
+          "hourlyForecasts": {
+            "type": "array",
+            "description": "实际逐小时天气，从现在开始按时间升序，不足时可使用接口提供的次日预报。",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "temperatureC": {
+                  "type": "number",
+                  "description": "摄氏温度。",
+                  "minimum": -100,
+                  "maximum": 70
+                },
+                "conditionCode": {
+                  "type": "string",
+                  "description": "从平台提供的八种天气现象中选择，卡片统一映射图标。",
+                  "enum": [
+                    "sun",
+                    "cloudy",
+                    "overcast",
+                    "rain_small",
+                    "rain",
+                    "sleet",
+                    "thunder",
+                    "snow"
+                  ]
+                },
+                "precipitationProbability": {
+                  "type": "integer",
+                  "description": "模拟数据中的降水概率，百分比；不可将降水量或天气现象映射为概率。",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "label": {
+                  "type": "string",
+                  "description": "开发者提供的逐时显示文案，如「现在」「15时」「明早8时」；组件原样展示，不推算时间。",
+                  "minLength": 1,
+                  "maxLength": 20
+                }
+              },
+              "required": [
+                "label",
+                "temperatureC",
+                "conditionCode"
+              ]
+            },
+            "minItems": 10,
+            "maxItems": 10
+          },
+          "locationName": {
+            "type": "string",
+            "description": "模拟天气结果的城市标注，不参与卡片展示"
+          },
+          "conditionCode": {
+            "type": "string",
+            "description": "从平台提供的八种天气现象中选择，卡片统一映射文案和图标。",
+            "enum": [
+              "sun",
+              "cloudy",
+              "overcast",
+              "rain_small",
+              "rain",
+              "sleet",
+              "thunder",
+              "snow"
+            ]
+          }
+        },
+        "required": [
+          "temperatureC",
+          "conditionCode",
+          "hourlyForecasts"
+        ]
+      }
+    },
+    {
+      "name": "getDailyWeatherForecast",
+      "description": "【演示模拟数据，非真实天气】查询近期逐日天气，适合逐日天气卡；返回按日期顺序排列的 dailyForecasts，含每日天气现象及最高、最低温。不是逐小时天气。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "可选城市名，仅用于标注模拟结果；省略时显示「演示城市」，不读取定位"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "dailyForecasts": {
+            "type": "array",
+            "description": "按展示顺序排列的模拟日预报；显示文案由开发者提供。",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "conditionCode": {
+                  "type": "string",
+                  "description": "从平台提供的八种天气现象中选择，卡片统一映射文案和图标。",
+                  "enum": [
+                    "sun",
+                    "cloudy",
+                    "overcast",
+                    "rain_small",
+                    "rain",
+                    "sleet",
+                    "thunder",
+                    "snow"
+                  ]
+                },
+                "minTemperatureC": {
+                  "type": "number",
+                  "description": "最低摄氏温度。",
+                  "minimum": -100,
+                  "maximum": 70
+                },
+                "maxTemperatureC": {
+                  "type": "number",
+                  "description": "最高摄氏温度。",
+                  "minimum": -100,
+                  "maximum": 70
+                },
+                "precipitationProbability": {
+                  "type": "integer",
+                  "description": "模拟数据中的降水概率，百分比；不可将降水量或天气现象映射为概率。",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "pageLink": {
+                  "type": "string",
+                  "description": "可选详情页路径；此模拟接口不返回该字段，时段不可点击。",
+                  "minLength": 1
+                },
+                "label": {
+                  "type": "string",
+                  "description": "开发者提供的日期显示文案，如「今天」「明天」「周六」；组件原样展示，不推算日期。",
+                  "minLength": 1,
+                  "maxLength": 20
+                }
+              },
+              "required": [
+                "label",
+                "conditionCode",
+                "minTemperatureC",
+                "maxTemperatureC"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 5
+          },
+          "locationName": {
+            "type": "string",
+            "description": "模拟天气结果的城市标注，不参与卡片展示"
+          }
+        },
+        "required": [
+          "dailyForecasts"
+        ]
+      }
+    },
+    {
+      "name": "getPrecipitationForecast",
+      "description": "【演示模拟数据，非真实天气】查询降水概率趋势，适合降水趋势卡；可按逐小时或逐日查询，返回带开发者显示文案与模拟降水概率的 precipitationForecasts。不是降水量或天气现象。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "可选城市名，仅用于标注模拟结果；省略时显示「演示城市」，不读取定位"
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "hour",
+              "day"
+            ],
+            "description": "查询粒度：逐小时 hour 或逐日 day，仅控制接口返回的预报点，不进入卡片数据"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "precipitationForecasts": {
+            "type": "array",
+            "description": "按展示顺序排列的模拟降水概率。",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "precipitationProbability": {
+                  "type": "integer",
+                  "description": "模拟数据中的降水概率，百分比；不可将降水量或天气现象映射为概率。",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "label": {
+                  "type": "string",
+                  "description": "开发者直接提供的横轴显示文案，如「现在」「明天」「早高峰」「09:00-10:00」；组件原样使用，不推算时间。",
+                  "minLength": 1,
+                  "maxLength": 20
+                }
+              },
+              "required": [
+                "label",
+                "precipitationProbability"
+              ]
+            },
+            "minItems": 10,
+            "maxItems": 10
+          },
+          "locationName": {
+            "type": "string",
+            "description": "模拟天气结果的城市标注，不参与卡片展示"
+          }
+        },
+        "required": [
+          "precipitationForecasts"
+        ]
+      }
+    }
+  ]
+}
