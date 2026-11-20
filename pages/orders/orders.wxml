@@ -1,0 +1,33 @@
+<view class="ord-page">
+  <view class="ord-header">
+    <view class="ord-title">我的订单</view>
+    <view class="ord-sub">共 {{orders.length}} 单</view>
+  </view>
+
+  <scroll-view class="ord-list" scroll-y enhanced show-scrollbar="{{false}}">
+    <view
+      wx:for="{{orders}}"
+      wx:key="orderId"
+      class="ord-card {{item.orderId === activeOrderId ? 'ord-card-active' : ''}}"
+      hover-class="ord-card-hover"
+      bind:tap="onTapOrder"
+      data-order-id="{{item.orderId}}"
+    >
+      <view class="ord-card-top">
+        <view class="ord-id">订单号 {{item.orderId}}</view>
+        <view class="ord-status ord-status-{{item.status}}">{{item.statusText}}</view>
+      </view>
+      <view class="ord-summary">{{item.summaryText}}</view>
+      <view class="ord-card-bottom">
+        <view class="ord-count">共 {{item.itemCount}} 件</view>
+        <view class="ord-price">¥{{item.totalPrice}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{orders.length === 0}}" class="ord-empty">
+      <view class="ord-empty-icon">🧾</view>
+      <view class="ord-empty-text">暂无订单，去点单页看看吧</view>
+    </view>
+    <view class="ord-bottom safe-area-bottom"></view>
+  </scroll-view>
+</view>

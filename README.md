@@ -17,6 +17,17 @@
 
 ## 接口 → 接力页映射
 
+### 服务卡片匹配报告演示
+
+`skills/drink-skill/mcp.json` 另含两个报告用接口，不参与原有点单必经链路：
+
+- `searchDrinks`：完整饮品搜索，作为单模板成功的样例（实际模板由当前发布库及模型决定）。
+- `browseCafeChoices`：互斥的 `category=drinks` / `retail` 结果，分别提供现制饮品 `drinkItems` 和袋装商品 `retailItems`，用于演示一个接口按返回分支匹配餐品列表和商品列表。零售数据和图片仅供演示，详情页不提供购买。
+- `previewDrinkPrices`：现制饮品轻量菜单，刻意不在列表项中暴露已有的 `imageUrl`；希望报告将其列为“补充字段后可匹配”，而非把订单列表当作潜在匹配。
+- `createOrder` 等订单接口：订单确认/购物车语义与搜索结果列表不符，作为不匹配样例，不应通过虚构逐项链接或图片凑卡片。
+
+这些是期望的业务语义，不是强制模型输出；验证时应查看实际 `reportJson.apis` 的 `status`、`mappingPlan.variants` 和 `requiredFieldGaps`。补充 `previewDrinkPrices` 的主图后，应同时更新实现和 `outputSchema`。
+
 `skills/weather-skill/` 提供三个独立的卡片演示接口：`getCurrentWeather`（逐小时天气）、`getDailyWeatherForecast`（逐日天气）和 `getPrecipitationForecast`（逐时/逐日降水趋势）。所有结果均为固定模拟数据，指定城市只改变地区标注；不调用天气服务或定位，也不提供可点击的天气详情页。对话中必须说明数据是模拟的，不可当作真实预报。
 
 | 接口 | handoff.query | 接力页 | 说明 |

@@ -1,0 +1,14 @@
+<view class="dis-page">
+  <view class="dis-header" style="padding-top: {{headerPaddingTop}}rpx;">
+    <view class="dis-title">发现</view>
+    <view class="dis-sub">Tab 页 · 用于验证 handoff switchTab 场景</view>
+  </view>
+
+  <view class="dis-body">
+    <view class="dis-card">
+      <view class="dis-card-icon">☕</view>
+      <view class="dis-card-text">想喝点什么？去点单页看看吧</view>
+      <view class="dis-card-btn" hover-class="dis-card-btn-hover" bind:tap="onTapGoOrder">去点单</view>
+    </view>
+  </view>
+</view>

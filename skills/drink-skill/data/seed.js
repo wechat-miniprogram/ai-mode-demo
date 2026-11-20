@@ -122,9 +122,15 @@ function buildSkuSchema(categoryId) {
   }
 }
 
+// 演示用近 30 天销量：按商品 ID 生成稳定的非负整数，避免每次注入结果变化
+function buildMonthlySales(id) {
+  return 80 + ((id * 37) % 420)
+}
+
 function buildCatalog() {
   return DRINKS.map(d => ({
     ...d,
+    monthlySales: buildMonthlySales(d.id),
     skuSchema: buildSkuSchema(d.categoryId)
   }))
 }

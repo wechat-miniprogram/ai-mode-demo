@@ -1,0 +1,93 @@
+page {
+  background-color: #FFF8F0;
+  height: 100%;
+}
+
+.dis-page {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #FFF8F0 0%, #F5EFE6 100%);
+}
+
+.dis-header {
+  padding: 32rpx 32rpx 12rpx;
+}
+
+.dis-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #2A1810;
+}
+
+.dis-sub {
+  font-size: 22rpx;
+  color: #A89180;
+  margin-top: 4rpx;
+}
+
+.dis-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 48rpx;
+}
+
+.dis-card {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 48rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4rpx 16rpx rgba(92, 58, 33, 0.06);
+}
+
+.dis-card-icon {
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+}
+
+.dis-card-text {
+  font-size: 28rpx;
+  color: #6B5544;
+  margin-bottom: 32rpx;
+}
+
+.dis-card-btn {
+  padding: 16rpx 48rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #8B5E3C 0%, #5C3A21 100%);
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.dis-card-btn-hover {
+  opacity: 0.85;
+}
+
+@media (prefers-color-scheme: dark) {
+  page {
+    background-color: #121212;
+  }
+  .dis-page {
+    background: linear-gradient(180deg, #121212 0%, #1A1510 100%);
+  }
+  .dis-title {
+    color: #E8E0D8;
+  }
+  .dis-sub {
+    color: #7A6E62;
+  }
+  .dis-card {
+    background: #1E1E1E;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+  }
+  .dis-card-text {
+    color: #9E8E7E;
+  }
+}

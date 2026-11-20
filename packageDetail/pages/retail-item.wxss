@@ -1,0 +1,7 @@
+page { background:#fff8f0; color:#352719; }
+.product { padding:32rpx; }
+.photo { width:100%; height:480rpx; border-radius:20rpx; background:#eee5d9; }
+.name { margin-top:28rpx; font-size:38rpx; font-weight:600; }
+.price { margin-top:10rpx; font-size:34rpx; color:#8b4b29; }
+.description { margin-top:28rpx; font-size:26rpx; }
+.note, .empty { margin:32rpx; font-size:24rpx; color:#806d5b; }

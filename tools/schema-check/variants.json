@@ -1,0 +1,728 @@
+{
+  "baseline": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "description": "匹配的饮品列表",
+        "items": {
+          "type": "object",
+          "properties": {
+            "drinkId": {
+              "type": "number",
+              "description": "商品唯一 ID"
+            },
+            "name": {
+              "type": "string",
+              "description": "商品名称"
+            },
+            "price": {
+              "type": "number",
+              "description": "基础价格（元）"
+            },
+            "categoryName": {
+              "type": "string",
+              "description": "分类名"
+            },
+            "spec": {
+              "type": "string",
+              "description": "规格/温度等短 meta，供 L1 副标题"
+            },
+            "description": {
+              "type": "string",
+              "description": "商品简介"
+            },
+            "imageUrl": {
+              "type": "string",
+              "description": "封面图 URL"
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "标签，如热饮、招牌"
+            }
+          }
+        }
+      },
+      "total": {
+        "type": "number",
+        "description": "匹配总数"
+      },
+      "hasMore": {
+        "type": "boolean",
+        "description": "是否有更多结果"
+      },
+      "keyword": {
+        "type": "string",
+        "description": "用户搜索关键词"
+      }
+    }
+  },
+  "variants": [
+    {
+      "id": "V1",
+      "desc": "元素漏定义 imageUrl/spec/tags",
+      "how": "搜「拿铁」",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "drinkId": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "categoryName": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "keyword": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "id": "V2",
+      "desc": "顶层漏定义 total/hasMore",
+      "how": "搜「拿铁」",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "drinkId": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "categoryName": {
+                  "type": "string"
+                },
+                "spec": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "keyword": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "id": "V3",
+      "desc": "元素只声明 {type:object}，不展开 properties",
+      "how": "搜「拿铁」",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "keyword": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "id": "V4",
+      "desc": "items 只声明 {type:array}，无 items",
+      "how": "搜「拿铁」",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array"
+          },
+          "total": {
+            "type": "number"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "keyword": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "id": "V5",
+      "desc": "tags 不声明 items（三层未展开）",
+      "how": "搜「拿铁」",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "drinkId": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "categoryName": {
+                  "type": "string"
+                },
+                "spec": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "keyword": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "id": "V6",
+      "desc": "price 声明 string，实际返回 number",
+      "how": "搜「拿铁」（建议先验证这条）",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "drinkId": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "string"
+                },
+                "categoryName": {
+                  "type": "string"
+                },
+                "spec": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "keyword": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "id": "V7",
+      "desc": "keyword 声明 string，实际返回 null（现网问题）",
+      "how": "不带关键词：说「随便看看」",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "drinkId": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "categoryName": {
+                  "type": "string"
+                },
+                "spec": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "keyword": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "id": "V8",
+      "desc": "keyword 声明 [string,null]（V7 的合规写法对照）",
+      "how": "不带关键词：说「随便看看」",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "drinkId": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "categoryName": {
+                  "type": "string"
+                },
+                "spec": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "keyword": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "V9",
+      "desc": "drinkId 写成 drink_id（字段名不一致）",
+      "how": "搜「拿铁」",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "drink_id": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "categoryName": {
+                  "type": "string"
+                },
+                "spec": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "keyword": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "id": "V10",
+      "desc": "required 含实现不返回的 shopId",
+      "how": "搜「拿铁」",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "drinkId": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "categoryName": {
+                  "type": "string"
+                },
+                "spec": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "keyword": {
+            "type": "string"
+          },
+          "shopId": {
+            "type": "string",
+            "description": "门店 ID（实现中并不返回，用于验证 required 缺失）"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "hasMore",
+          "keyword",
+          "shopId"
+        ]
+      }
+    },
+    {
+      "id": "V11",
+      "desc": "顶层 additionalProperties:false",
+      "how": "搜「拿铁」",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "drinkId": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "categoryName": {
+                  "type": "string"
+                },
+                "spec": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "keyword": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "V12",
+      "desc": "categoryName enum 只放 3 个类目（实际 5 个）",
+      "how": "不带关键词：说「随便看看」",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "drinkId": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "categoryName": {
+                  "type": "string",
+                  "enum": [
+                    "黑咖/果咖",
+                    "奶咖",
+                    "水果茶"
+                  ]
+                },
+                "spec": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "keyword": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "id": "V13",
+      "desc": "price 用 integer + tags 用 minItems:2",
+      "how": "搜「拿铁」",
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "drinkId": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "integer"
+                },
+                "categoryName": {
+                  "type": "string"
+                },
+                "spec": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "keyword": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "id": "V14",
+      "desc": "顶层声明 array，实际返回 object",
+      "how": "搜「拿铁」",
+      "outputSchema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "drinkId": {
+              "type": "number"
+            },
+            "name": {
+              "type": "string"
+            },
+            "price": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -13,7 +13,8 @@
       "name": "detail",
       "pages": [
         "pages/sku-picker",
-        "pages/checkout"
+        "pages/checkout",
+        "pages/retail-item"
       ],
       "componentFramework": "glass-easel",
       "renderer": "skyline"

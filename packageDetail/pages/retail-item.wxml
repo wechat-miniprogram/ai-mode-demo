@@ -1,0 +1,8 @@
+<view class="product" wx:if="{{product}}">
+  <image class="photo" src="{{product.imageUrl}}" mode="aspectFill" />
+  <view class="name">{{product.name}}</view>
+  <view class="price">¥{{product.price}}</view>
+  <view class="description">{{product.description}}</view>
+  <view class="note">演示数据，仅用于验证卡片匹配；此页不提供购买能力。</view>
+</view>
+<view class="empty" wx:else>未找到该演示商品。</view>

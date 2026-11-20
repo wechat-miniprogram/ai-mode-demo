@@ -6,7 +6,7 @@
 const { buildCatalog, CATEGORIES } = require('../../data/seed.js')
 const { resolvePageQuery } = require('../../utils/query.js')
 
-const CATALOG_VERSION = 3
+const CATALOG_VERSION = 4
 
 function loadCatalog() {
   const cached = wx.getStorageSync('drinks_catalog')

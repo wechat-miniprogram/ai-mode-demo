@@ -5,7 +5,7 @@ const CATALOG_KEY = 'drinks_catalog'
 const CATEGORIES_KEY = 'drinks_categories'
 const CATALOG_VERSION_KEY = 'drinks_catalog_version'
 // seed 版本号：数据结构/内容有变更时递增，触发本地重注入
-const CATALOG_VERSION = 3
+const CATALOG_VERSION = 4
 
 function getOpenid() {
   const userInfo = wx.getStorageSync('userInfo')

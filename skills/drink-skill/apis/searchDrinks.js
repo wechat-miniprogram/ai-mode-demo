@@ -38,13 +38,15 @@ async function searchDrinks({ keyword } = {}) {
     // 返回全量匹配结果（不再只取前 3）
     const picked = matched
 
-    // structuredContent：Agent 理解（精简，不含图片）
+    // structuredContent：Agent 理解（精简，含商品封面图）
     const items = picked.map(d => ({
       drinkId: d.id,
       name: d.name,
       price: d.price,
+      monthlySales: d.monthlySales,
       categoryName: d.categoryName,
       description: d.description,
+      imageUrl: d.imageUrl || '',
       pagePath: `/packageDetail/pages/sku-picker?drinkId=${encodeURIComponent(d.id)}`
     }))
 

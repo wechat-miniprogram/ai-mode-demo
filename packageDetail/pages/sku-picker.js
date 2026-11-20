@@ -7,7 +7,7 @@
 const { buildCatalog } = require('../../data/seed.js')
 const { resolvePageQuery } = require('../../utils/query.js')
 
-const CATALOG_VERSION = 3
+const CATALOG_VERSION = 4
 
 // 单选维度默认值（与 skills/drink-skill/utils/sku.js 的 validateSpecs 保持一致）
 const DEFAULT_SINGLE_SPEC = { temperature: 'ice', sugar: 'normal', cupSize: 'medium' }

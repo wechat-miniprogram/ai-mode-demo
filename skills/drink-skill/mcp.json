@@ -23,9 +23,11 @@
               "properties": {
                 "drinkId": { "type": "number", "description": "商品唯一 ID" },
                 "name": { "type": "string", "description": "商品名称" },
-                "price": { "type": "number", "description": "基础价格（元）" },
+                "price": { "type": "number", "description": "起售价（元）：中杯、无加料时的基础价格；大杯或加料另计" },
+                "monthlySales": { "type": "integer", "minimum": 0, "description": "近 30 天销量（杯）" },
                 "categoryName": { "type": "string", "description": "分类名" },
                 "description": { "type": "string", "description": "商品简介" },
+                "imageUrl": { "type": "string", "description": "商品封面图 URL" },
                 "pagePath": { "type": "string", "format": "page-link", "x-link-text-field": "name", "description": "饮品详情页路径" }
               }
             }
@@ -38,6 +40,60 @@
       "_meta": { "ui": { "componentPath": "components/recommended-drinks/index", "pagePath": "/pages/home/home" } }
     },
 
+    {
+      "name": "browseCafeChoices",
+      "description": "浏览咖啡店的最终可选结果。category=drinks 时仅返回现制饮品 drinkItems，适合餐品列表；category=retail 时仅返回袋装咖啡豆 retailItems，适合零售商品列表。两种业务结果互斥，不得将袋装商品作为现制餐品，也不得将现制饮品作为袋装商品。该接口用于演示同一接口的两种可出卡分支。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": { "type": "string", "enum": ["drinks", "retail"], "description": "要浏览的类别：现制饮品 drinks 或袋装零售商品 retail；未指定时浏览饮品" }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "category": { "type": "string", "enum": ["drinks", "retail"], "description": "当前结果类别，drinks 与 retail 的列表互斥" },
+          "drinkItems": {
+            "type": "array", "description": "现制饮品的最终可选列表；仅 category=drinks 时有值，其他情况为空数组",
+            "items": { "type": "object", "properties": {
+              "name": { "type": "string", "description": "现制饮品名称" },
+              "price": { "type": "number", "description": "现制饮品基础起售价（元）" },
+              "imageUrl": { "type": "string", "description": "现制饮品照片 URL" },
+              "pagePath": { "type": "string", "format": "page-link", "x-link-text-field": "name", "description": "现制饮品选规格页" }
+            } }
+          },
+          "retailItems": {
+            "type": "array", "description": "袋装咖啡豆的最终可选商品列表；仅 category=retail 时有值，其他情况为空数组",
+            "items": { "type": "object", "properties": {
+              "name": { "type": "string", "description": "袋装零售商品名称" },
+              "price": { "type": "number", "description": "袋装零售商品价格（元）" },
+              "imageUrl": { "type": "string", "description": "袋装零售商品示意图 URL" },
+              "pagePath": { "type": "string", "format": "page-link", "x-link-text-field": "name", "description": "袋装零售商品详情页" }
+            } }
+          }
+        }
+      },
+      "_meta": { "ui": { "pagePath": "/pages/home/home" } }
+    },
+    {
+      "name": "previewDrinkPrices",
+      "description": "浏览现制饮品的最终菜单和价格列表（轻量版）。与完整饮品搜索不同，该接口目前未在列表项 outputSchema 暴露主图 imageUrl；真实目录已有照片，开发者补充该必填字段后可用于餐品列表卡片。不是订单、购物车或内部中间目录。",
+      "inputSchema": { "type": "object", "properties": {} },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "items": { "type": "array", "description": "可供用户选购的现制饮品列表", "items": {
+            "type": "object", "properties": {
+              "name": { "type": "string", "description": "现制饮品名称" },
+              "price": { "type": "number", "description": "现制饮品价格（元）" },
+              "pagePath": { "type": "string", "format": "page-link", "x-link-text-field": "name", "description": "现制饮品详情和选规格页" }
+            }
+          } },
+          "total": { "type": "integer", "description": "本次菜单总项数" }
+        }
+      },
+      "_meta": { "ui": { "pagePath": "/pages/home/home" } }
+    },
     {
       "name": "selectDrink",
       "description": "查看某款饮品详情及可选规格（业务对象：饮品详情卡片）。\n调用前置条件：已从 searchDrinks 返回的 items 中获取到具体的 drinkId。\n【严禁场景】禁止在未获得有效 drinkId 的情况下调用本接口，禁止从用户自然语言推断 drinkId。\n【后续动作】本接口返回 handoff 并出小程序卡片；用一句简短话术引导用户点击卡片进入饮品详情 / 选规格接力页，在页面内完成选规格、加入订单及支付等后续操作。",

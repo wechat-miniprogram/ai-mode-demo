@@ -2,6 +2,8 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 
 const definitions = require('../skills/drink-skill/mcp.json').apis
+const appPages = require('../app.json').subPackages.flatMap(subpackage =>
+  subpackage.pages.map(page => `/${subpackage.root}/${page}`))
 const apis = Object.fromEntries(definitions.map(({ name }) => [name, require(`../skills/drink-skill/apis/${name}.js`)]))
 
 let storage
@@ -13,7 +15,8 @@ global.wx = {
 
 function checkSchema(schema, value, location = 'structuredContent') {
   const types = Array.isArray(schema.type) ? schema.type : [schema.type]
-  const actual = value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value
+  const base = value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value
+  const actual = base === 'number' && Number.isInteger(value) && types.includes('integer') ? 'integer' : base
   assert.ok(types.includes(actual), `${location}: expected ${types}, got ${actual}`)
   if (actual === 'object') {
     for (const key of Object.keys(value)) {
@@ -52,6 +55,19 @@ test('all atomic API success outputs match outputSchema and expose page links', 
     assert.equal(item.pagePath, `/packageDetail/pages/sku-picker?drinkId=${item.drinkId}`)
   }
   await check('searchDrinks', {}) // keyword is null when browsing all
+  const drinkChoices = await check('browseCafeChoices', { category: 'drinks' })
+  assert.equal(drinkChoices.structuredContent.category, 'drinks')
+  assert.ok(drinkChoices.structuredContent.drinkItems.length)
+  assert.deepEqual(drinkChoices.structuredContent.retailItems, [])
+  const retailChoices = await check('browseCafeChoices', { category: 'retail' })
+  assert.equal(retailChoices.structuredContent.category, 'retail')
+  assert.deepEqual(retailChoices.structuredContent.drinkItems, [])
+  assert.ok(retailChoices.structuredContent.retailItems.length)
+  assert.match(retailChoices.structuredContent.retailItems[0].pagePath, /^\/packageDetail\/pages\/retail-item\?/)
+  assert.ok(appPages.includes(retailChoices.structuredContent.retailItems[0].pagePath.split('?')[0]))
+  const pricePreview = await check('previewDrinkPrices', {})
+  assert.ok(pricePreview.structuredContent.items.length)
+  assert.ok(pricePreview.structuredContent.items.every(item => !('imageUrl' in item)))
   const drinkId = search.structuredContent.items[0].drinkId
   await check('selectDrink', { drinkId }, `/packageDetail/pages/sku-picker?drinkId=${drinkId}`)
 
@@ -70,6 +86,7 @@ test('error responses do not advertise page links', async () => {
   storage = {}
   for (const [name, args] of [
     ['searchDrinks', { keyword: 'not-a-drink' }],
+    ['browseCafeChoices', { category: 'unknown' }],
     ['selectDrink', { drinkId: -1 }],
     ['createOrder', {}],
     ['addToOrder', {}],

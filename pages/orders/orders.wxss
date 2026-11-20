@@ -1,0 +1,170 @@
+page {
+  background-color: #FFF8F0;
+  height: 100%;
+}
+
+.ord-page {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #FFF8F0 0%, #F5EFE6 100%);
+}
+
+.ord-header {
+  padding: 32rpx 32rpx 12rpx;
+}
+
+.ord-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #2A1810;
+}
+
+.ord-sub {
+  font-size: 22rpx;
+  color: #A89180;
+  margin-top: 4rpx;
+}
+
+.ord-list {
+  flex: 1;
+  padding: 8rpx 24rpx 0;
+  box-sizing: border-box;
+}
+
+.ord-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(92, 58, 33, 0.06);
+  border: 2rpx solid transparent;
+}
+
+.ord-card-active {
+  border-color: #D4845A;
+}
+
+.ord-card-hover {
+  opacity: 0.85;
+  transform: scale(0.99);
+}
+
+.ord-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ord-id {
+  font-size: 24rpx;
+  color: #A89180;
+}
+
+.ord-status {
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  background: #F5EFE6;
+  color: #8B7A68;
+}
+
+.ord-status-paid {
+  background: #E6F4EA;
+  color: #2E8B57;
+}
+
+.ord-status-confirmed {
+  background: #FDF0E4;
+  color: #D4845A;
+}
+
+.ord-summary {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2A1810;
+  margin-top: 12rpx;
+  line-height: 1.4;
+}
+
+.ord-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.ord-count {
+  font-size: 24rpx;
+  color: #6B5544;
+}
+
+.ord-price {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #5C3A21;
+}
+
+.ord-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.ord-empty-icon {
+  font-size: 64rpx;
+  margin-bottom: 16rpx;
+}
+
+.ord-empty-text {
+  font-size: 26rpx;
+  color: #A89180;
+}
+
+.ord-bottom {
+  height: 40rpx;
+}
+
+.safe-area-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 16rpx);
+}
+
+@media (prefers-color-scheme: dark) {
+  page {
+    background-color: #121212;
+  }
+  .ord-page {
+    background: linear-gradient(180deg, #121212 0%, #1A1510 100%);
+  }
+  .ord-title {
+    color: #E8E0D8;
+  }
+  .ord-sub {
+    color: #7A6E62;
+  }
+  .ord-card {
+    background: #1E1E1E;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+  }
+  .ord-id {
+    color: #7A6E62;
+  }
+  .ord-status {
+    background: #2A2218;
+    color: #9E8E7E;
+  }
+  .ord-summary {
+    color: #E8E0D8;
+  }
+  .ord-count {
+    color: #9E8E7E;
+  }
+  .ord-price {
+    color: #D4A574;
+  }
+  .ord-empty-text {
+    color: #7A6E62;
+  }
+}

@@ -1,0 +1,39 @@
+<view class="store-page">
+  <!-- 调试区域：展示 query decode 对比 -->
+  <view class="debug-section">
+    <view class="debug-title">Query Decode 验证</view>
+    <view class="debug-row">
+      <text class="debug-label">raw city:</text>
+      <text class="debug-value">{{rawCity}}</text>
+    </view>
+    <view class="debug-row">
+      <text class="debug-label">decoded city:</text>
+      <text class="debug-value highlight">{{city}}</text>
+    </view>
+    <view class="debug-row">
+      <text class="debug-label">raw storeName:</text>
+      <text class="debug-value">{{rawStoreName}}</text>
+    </view>
+    <view class="debug-row">
+      <text class="debug-label">decoded storeName:</text>
+      <text class="debug-value highlight">{{storeName}}</text>
+    </view>
+  </view>
+
+  <!-- 门店列表 -->
+  <view class="store-list" wx:if="{{stores.length}}">
+    <view class="store-card" wx:for="{{stores}}" wx:key="name">
+      <view class="store-name">{{item.name}}</view>
+      <view class="store-city">{{item.city}}</view>
+      <view class="store-info">
+        <view class="info-row">📍 {{item.address}}</view>
+        <view class="info-row">🕐 {{item.hours}}</view>
+        <view class="info-row">📞 {{item.phone}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="no-result" wx:if="{{noResult}}">
+    <text>未找到匹配的门店</text>
+  </view>
+</view>

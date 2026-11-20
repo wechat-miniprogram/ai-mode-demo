@@ -1,0 +1,108 @@
+.store-page {
+  min-height: 100vh;
+  background: #FFF8F0;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+/* ========== 调试区域 ========== */
+.debug-section {
+  background: #FEF3E2;
+  border: 2rpx solid #E8B86D;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.debug-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #5C3A21;
+  margin-bottom: 16rpx;
+}
+
+.debug-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 8rpx;
+  font-size: 24rpx;
+  font-family: Menlo, monospace;
+}
+
+.debug-label {
+  color: #8B7A68;
+  width: 240rpx;
+  flex-shrink: 0;
+}
+
+.debug-value {
+  color: #2A1810;
+  word-break: break-all;
+}
+
+.debug-value.highlight {
+  color: #D4380D;
+  font-weight: 600;
+}
+
+/* ========== 门店列表 ========== */
+.store-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.store-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  box-shadow: 0 4rpx 16rpx rgba(92, 58, 33, 0.08);
+}
+
+.store-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2A1810;
+}
+
+.store-city {
+  font-size: 24rpx;
+  color: #8B7A68;
+  margin-top: 4rpx;
+  margin-bottom: 16rpx;
+}
+
+.store-info {
+  border-top: 1rpx solid #F0E6DA;
+  padding-top: 16rpx;
+}
+
+.info-row {
+  font-size: 26rpx;
+  color: #4A3728;
+  line-height: 1.8;
+}
+
+/* ========== 无结果 ========== */
+.no-result {
+  text-align: center;
+  padding: 120rpx 0;
+  font-size: 28rpx;
+  color: #8B7A68;
+}
+
+/* ========== 暗黑模式 ========== */
+@media (prefers-color-scheme: dark) {
+  .store-page { background: #121212; }
+  .debug-section { background: #1E1E1E; border-color: #5C3A21; }
+  .debug-title { color: #E8D5B7; }
+  .debug-label { color: #9E8E7E; }
+  .debug-value { color: #E8E0D8; }
+  .debug-value.highlight { color: #FF7A45; }
+  .store-card { background: #1E1E1E; box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.3); }
+  .store-name { color: #E8E0D8; }
+  .store-city { color: #9E8E7E; }
+  .store-info { border-top-color: #333; }
+  .info-row { color: #C8B8A8; }
+  .no-result { color: #9E8E7E; }
+}
